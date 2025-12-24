@@ -1,0 +1,36 @@
+{% extends 'assessment/base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 40px auto; padding: 30px; background-color: #f9f9f9; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    
+    <h2 style="text-align:center; color:#2c3e50; margin-bottom: 30px;">Answer all questions (min 10 words each)</h2>
+    
+    <form method="post" action="{% url 'questions' %}">
+        {% csrf_token %}
+        {% for k, q in questions.items %}
+            <div style="margin-bottom: 25px;">
+                <label style="display:block; font-weight:bold; margin-bottom: 8px; color:#1e88e5;">{{ q }}</label>
+                <textarea 
+                    name="{{ k }}" 
+                    required 
+                    rows="4" 
+                    style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; resize: vertical; transition: border-color 0.3s;"
+                    onfocus="this.style.borderColor='#1e88e5';" 
+                    onblur="this.style.borderColor='#ccc';"
+                ></textarea>
+            </div>
+        {% endfor %}
+        
+        <div style="text-align:center; margin-top: 20px;">
+            <button 
+                type="submit" 
+                style="background-color:#1e88e5; color:white; padding: 12px 30px; border:none; border-radius:8px; font-size:16px; cursor:pointer; transition: background-color 0.3s;"
+                onmouseover="this.style.backgroundColor='#1565c0';" 
+                onmouseout="this.style.backgroundColor='#1e88e5';"
+            >
+                Submit
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

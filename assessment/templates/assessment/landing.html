@@ -1,0 +1,64 @@
+{% extends 'assessment/base.html' %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 60px auto; padding: 40px; background-color: #f9f9f9; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    
+    <h1 style="text-align:center; color:#2c3e50; margin-bottom: 30px;">Advanced EQ Assessment</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 25px;">
+            <label style="display:block; font-weight:bold; margin-bottom: 8px; color:#1e88e5;">Age</label>
+            <input 
+                type="number" 
+                name="age" 
+                required 
+                style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; transition: border-color 0.3s;"
+                onfocus="this.style.borderColor='#1e88e5';" 
+                onblur="this.style.borderColor='#ccc';"
+            >
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label style="display:block; font-weight:bold; margin-bottom: 8px; color:#1e88e5;">Gender</label>
+            <select 
+                name="gender" 
+                required 
+                style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; transition: border-color 0.3s;"
+                onfocus="this.style.borderColor='#1e88e5';" 
+                onblur="this.style.borderColor='#ccc';"
+            >
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <label style="display:block; font-weight:bold; margin-bottom: 8px; color:#1e88e5;">Profession</label>
+            <input 
+                type="text" 
+                name="profession" 
+                required 
+                style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; transition: border-color 0.3s;"
+                onfocus="this.style.borderColor='#1e88e5';" 
+                onblur="this.style.borderColor='#ccc';"
+            >
+        </div>
+
+        <div style="text-align:center;">
+            <button 
+                type="submit" 
+                style="background-color:#1e88e5; color:white; padding: 12px 30px; border:none; border-radius:8px; font-size:16px; cursor:pointer; transition: background-color 0.3s;"
+                onmouseover="this.style.backgroundColor='#1565c0';" 
+                onmouseout="this.style.backgroundColor='#1e88e5';"
+            >
+                Start Assessment
+            </button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

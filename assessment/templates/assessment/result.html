@@ -1,0 +1,73 @@
+{% extends 'assessment/base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 40px auto; padding: 20px; background-color: #f8f9fa; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    
+    <h2 style="text-align:center; color:#2c3e50; margin-bottom: 20px;">Your EQ Result</h2>
+    
+    <div style="display: flex; justify-content: space-around; margin-bottom: 30px;">
+        <div style="background-color: #e3f2fd; padding: 15px 25px; border-radius: 8px; text-align:center; flex:1; margin: 0 10px;">
+            <p style="margin:0; font-weight: bold; font-size: 18px;">Average Score</p>
+            <p style="margin:5px 0 0 0; font-size: 24px; color:#1e88e5;">{{ average }}</p>
+        </div>
+        <div style="background-color: #e8f5e9; padding: 15px 25px; border-radius: 8px; text-align:center; flex:1; margin: 0 10px;">
+            <p style="margin:0; font-weight: bold; font-size: 18px;">Level</p>
+            <p style="margin:5px 0 0 0; font-size: 24px; color:#43a047;">{{ level }}</p>
+        </div>
+    </div>
+
+    <h3 style="color:#2c3e50; margin-bottom: 15px;">Category Scores & Feedback</h3>
+    <ul style="list-style-type: none; padding:0;">
+    {% for skill, score, fb in result_list %}
+        <li style="margin-bottom: 12px; padding: 12px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+            <b style="color:#1e88e5;">{{ skill }}</b> : 
+            <span style="font-weight:bold;">{{ score }}</span> - 
+            <span style="color:#555;">{{ fb }}</span>
+        </li>
+    {% endfor %}
+    </ul>
+
+    <h3 style="color:#2c3e50; margin-top: 30px; margin-bottom: 15px;">Visual Representation</h3>
+    <canvas id="eqChart" style="max-width:100%; background-color:#ffffff; padding:20px; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.05);"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const scores = {{ scores|safe }}; // scores already mapped to skill titles
+const ctx = document.getElementById('eqChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: Object.keys(scores),      // skill titles will appear on x-axis
+        datasets: [{
+            label: 'EQ Score',
+            data: Object.values(scores),
+            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1,
+            borderRadius: 6,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            title: { display: true, text: 'EQ Scores by Category', color:'#2c3e50', font: { size: 18 } }
+        },
+        scales: {
+            y: { 
+                beginAtZero: true, 
+                max: 100,
+                ticks: { color: '#2c3e50', font: { size: 14 } },
+                grid: { color: '#e0e0e0' }
+            },
+            x: { 
+                ticks: { color: '#2c3e50', font: { size: 14 } },
+                grid: { color: '#f0f0f0' }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
